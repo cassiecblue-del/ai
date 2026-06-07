@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Sustainability — The Paradox of Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0D1F3C;
+  --teal: #1A7A6E;
+  --coral: #C84A2A;
+  --amber: #B8720A;
+  --sand: #F5F0E8;
+  --paper: #FAFAF7;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --border: #E0DDD5;
+  --teal-light: #E8F4F2;
+  --coral-light: #FBEEEA;
+  --amber-light: #FDF4E3;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 80px 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -60px;
+  width: 400px; height: 400px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 10%;
+  width: 600px; height: 600px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-inner { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+
+.kicker {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: white;
+  margin-bottom: 16px;
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+  max-width: 520px;
+  margin-top: 8px;
+}
+
+.stats-bar {
+  background: var(--sand);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+}
+
+.stats-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.stat {
+  padding: 32px 24px 32px 0;
+  border-right: 1px solid var(--border);
+}
+.stat:last-child { border-right: none; padding-left: 24px; padding-right: 0; }
+.stat:first-child { padding-left: 0; }
+
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--border);
+  animation: fadeUp 0.5s ease both;
+}
+
+.section:last-of-type { border-bottom: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+p {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+p + p { margin-top: 12px; }
+
+strong { font-weight: 500; color: var(--ink); }
+
+.callout {
+  border-left: 3px solid var(--teal);
+  padding: 14px 20px;
+  margin: 20px 0;
+  background: var(--teal-light);
+  border-radius: 0 6px 6px 0;
+}
+
+.callout p {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--teal);
+  font-weight: 300;
+}
+
+.pills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.pill-teal { background: var(--teal-light); color: #145C52; }
+.pill-coral { background: var(--coral-light); color: #8C3320; }
+.pill-amber { background: var(--amber-light); color: #7A4C08; }
+
+.pill::before {
+  content: '→';
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.big-section {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.big-quote {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--navy);
+  line-height: 1.4;
+  margin: 24px 0;
+  padding-left: 28px;
+  border-left: 3px solid var(--coral);
+}
+
+.action-list {
+  list-style: none;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 10px 14px;
+  border-radius: 20px;
+}
+
+.action-list li:nth-child(1) { background: var(--teal-light); color: #145C52; }
+.action-list li:nth-child(2) { background: #EAF1FB; color: #1A4A7A; }
+.action-list li:nth-child(3) { background: var(--amber-light); color: #7A4C08; }
+.action-list li:nth-child(4) { background: var(--coral-light); color: #8C3320; }
+.action-list li:nth-child(5) { background: #F0EBF8; color: #5A2D82; }
+
+.action-list li::before {
+  content: '→';
+  font-size: 13px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.action-list li span.arrow { display: none; }
+
+.sources-section {
+  padding: 48px 0 60px;
+}
+
+.sources-section h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.source-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-list li a {
+  font-size: 13px;
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 400;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.source-list li a:hover { border-bottom-color: var(--teal); }
+
+.source-list li::before {
+  content: '↗ ';
+  color: var(--teal);
+  opacity: 0.6;
+}
+
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  padding: 28px 40px;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 52px 24px 44px; }
+  .stats-bar { padding: 0 24px; }
+  .stats-inner { grid-template-columns: 1fr; }
+  .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 0; }
+  .stat:last-child { border-bottom: none; }
+  .content { padding: 0 24px; }
+  .two-col { grid-template-columns: 1fr; gap: 32px; }
+  .section { padding: 36px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Michigan & Beyond · June 2026</div>
+    <h1>AI &amp; <em>Sustainability</em></h1>
+    <p class="hero-sub">The paradox of progress, power, and the planet — a grounded take on what's actually happening and what's at stake.</p>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">11×</div>
+      <div class="stat-label">projected increase in AI data center water use by 2028</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">90%</div>
+      <div class="stat-label">water reduction possible with closed-loop cooling</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">19+</div>
+      <div class="stat-label">Michigan municipalities that have paused or blocked data centers</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-label">The real picture</div>
+        <h2>Michigan is in the crosshairs</h2>
+        <p>AI data centers consume enormous amounts of water and energy. Michigan is a prime target — cool climate, Great Lakes access, cheap land. The <strong>Saline Township facility</strong> ($16B) is already under construction. Ypsilanti banned water sales to data centers. Meridian Township preemptively blocked them. Lowell is still fighting.</p>
+        <div class="callout">
+          <p>"You can't drink data." — protest sign, Lyon Township, 2026</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Closed-loop cooling</div>
+        <h2>Real, but incomplete</h2>
+        <p>Closed-loop systems recirculate water instead of evaporating it — a genuine improvement. But only part of the loop is actually closed, and these systems use <strong>10–40% more electricity</strong> than traditional cooling. Better, not solved.</p>
+        <p>Adoption only accelerated after community pressure — not before. That sequence matters.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-label">The economics</div>
+        <h2>The jobs math doesn't add up</h2>
+        <p>Hundreds of acres. Billions of dollars. Often fewer than a few hundred permanent jobs — mostly specialized roles filled by relocated workers. Construction gigs are real but temporary.</p>
+        <p>The whole trajectory is toward <strong>less human intervention</strong>, not more. Communities absorbing the footprint are not the ones capturing the value.</p>
+      </div>
+      <div>
+        <div class="section-label">Trust & governance</div>
+        <h2>Why the pushback runs deep</h2>
+        <p>This isn't NIMBYism. When significant money is behind a project, information flows toward the money — same dynamic that eroded COVID vaccine trust. People aren't rejecting data, they're rejecting sources.</p>
+        <p>The fix isn't better science communication. It's <strong>genuine power in the decision.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="big-section">
+    <div class="section-label">The bigger argument</div>
+    <h2>AI as equalizer — or new monopoly?</h2>
+    <p>AI has real potential to collapse the information asymmetries that keep ordinary people on the wrong side of real estate deals, ad markets, and legal systems. The cost of expert-level analytical capability is approaching zero.</p>
+    <div class="big-quote">"But that only happens if AI stays open and accessible — not locked behind corporate APIs that can be repriced or shut off at any time."</div>
+    <p>The internet built open infrastructure, then Google and Facebook captured the value upstream. AI is at the same crossroads. Open-source models are the mechanism by which democratization becomes durable — not just a temporary discount.</p>
+    <div class="pills">
+      <div class="pill pill-teal">Open-source models = durable access for everyone</div>
+      <div class="pill pill-coral">Closed models = new gatekeeper, same old asymmetry</div>
+      <div class="pill pill-amber">The gap between them is narrowing faster than expected</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-label">The honest take</div>
+        <h2>The uncomfortable truth</h2>
+        <p>The infrastructure causing harm now may be the foundation needed to fix bigger problems. AI-accelerated climate modeling, grid optimization, and resource management are real.</p>
+        <p>The planet will be fine — it always is. <strong>Humans are the fragile variable.</strong> What's at stake is the specific set of conditions that make human civilization possible.</p>
+      </div>
+      <div>
+        <div class="section-label">Policy</div>
+        <h2>What good actually looks like</h2>
+        <ul class="action-list">
+          <li><span class="arrow">→</span> Binding local hiring requirements — not promises, contracts</li>
+          <li><span class="arrow">→</span> Revenue sharing for host communities, not just tax base</li>
+          <li><span class="arrow">→</span> Closed-loop cooling mandated in permits, not goodwill</li>
+          <li><span class="arrow">→</span> Proactive zoning before proposals arrive with money behind them</li>
+          <li><span class="arrow">→</span> Investment in open-source AI so capability stays public</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sources-section">
+    <h2>Sources</h2>
+    <ul class="source-list">
+      <li><a href="https://introl.com/blog/water-usage-efficiency-wue-ai-data-center-cooling-guide-2025" target="_blank">Water Usage & AI Data Center Cooling Guide — Introl, 2026</a></li>
+      <li><a href="https://www.tomshardware.com/tech-industry/big-tech/microsoft-ceo-says-new-ai-data-centers-use-as-little-water-annually-as-a-restaurant-closed-loop-cooling-system-aims-to-slash-consumption-from-millions-of-gallons-as-ai-infrastructure-faces-mounting-environmental-scrutiny" target="_blank">Microsoft Fairwater Closed-Loop Campus — Tom's Hardware, 2026</a></li>
+      <li><a href="https://eatyourfrog.substack.com/p/the-fallacy-of-closed-loop-cooling" target="_blank">The Fallacy of Closed Loop Cooling — Eat Your Frog, 2025</a></li>
+      <li><a href="https://blog.vantage-dc.com/2026/04/22/cooling-without-the-drain-how-closed-loop-systems-cut-day-to-day-water-use/" target="_blank">Cooling Without the Drain — Vantage Data Centers, 2026</a></li>
+      <li><a href="https://www.michiganpublic.org/politics-government/2026-05-20/why-one-michigan-township-just-rejected-data-centers-while-another-stays-open-to-them" target="_blank">Michigan Township Data Center Divergence — Michigan Public, 2026</a></li>
+      <li><a href="https://www.michiganpublic.org/transportation-infrastructure/2026-04-23/michigan-utility-oks-12-month-ban-on-supplying-water-for-data-centers" target="_blank">Ypsilanti Water Ban on Data Centers — Michigan Public, 2026</a></li>
+      <li><a href="https://www.brookings.edu/articles/turning-the-data-center-boom-into-long-term-local-prosperity/" target="_blank">Turning the Data Center Boom into Local Prosperity — Brookings</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  Prepared June 2026 &nbsp;·&nbsp; Washtenaw County, Michigan &nbsp;·&nbsp; Informed by conversation and current reporting
+</footer>
+
+</body>
+</html>
